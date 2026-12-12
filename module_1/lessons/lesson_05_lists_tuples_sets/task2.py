@@ -1,4 +1,4 @@
-# AI log: asked LLM to explain math part of the task without any implementation
+# AI log: asked LLM to explain math part of the task without any implementation, asked to check the solution (no issues)
 
 max_number = 100
 number = 1
