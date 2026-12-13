@@ -148,7 +148,7 @@ sequenceDiagram
 Усі команди виконуються **в терміналі, з кореня проєкту** — з теки, де лежать `check.py` і `main.py`. Інакше Python не знайде `models.py` і `tests/`.
 
 ```bash
-cd cafe-kasa-team-1      # або lesson_16_git_github_system/team_project у репозиторії курсу
+cd PY-Course-Victor-Nikoriak-11-11-2026/module_1/lessons/lesson_16_git_github_system/team_project
 python --version         # потрібен Python 3.10+
 ls                       # мають бути check.py, main.py, models.py, tests/ …
 ```
@@ -306,8 +306,8 @@ RawOrder(total_bill=540.0, tip=50.0, size=2, timestamp=datetime.datetime(2024, 7
 
 ```mermaid
 flowchart TD
-    subgraph E0["Етап 0 · лідер · 5 хв"]
-        A1["Use this template →<br/>репозиторій команди"] --> A4["Settings → Collaborators"]
+    subgraph E0["Етап 0 · викладач і команда · 5 хв"]
+        A1["Викладач: Settings → Collaborators<br/>у репозиторії курсу"] --> A4["Кожен приймає запрошення"]
         A4 --> A5["Розподілити задачі"]
     end
     subgraph E1["Етап 1 · кожен паралельно"]
@@ -336,17 +336,16 @@ flowchart TD
     E0 --> E1 --> E2 --> E3
 ```
 
-### Етап 0 — лідер готує репозиторій
+### Етап 0 — готуємо репозиторій
 
 **Навіщо:** у всіх має бути **один** спільний репозиторій з однаковим стартом: шаблоном, тестами й заглушками. Від цього коміту кожен відгалузиться.
 
-Нічого копіювати не треба: проєкт уже лежить у шаблоні **[NikoriakViktor/cafe-kasa-template](https://github.com/NikoriakViktor/cafe-kasa-template)**.
+Окремий репозиторій створювати не треба: команда працює **прямо в репозиторії курсу [NikoriakViktor/PY-Course-Victor-Nikoriak-11-11-2026](https://github.com/NikoriakViktor/PY-Course-Victor-Nikoriak-11-11-2026)**, у теці `module_1/lessons/lesson_16_git_github_system/team_project/`. Гілки й Pull Request-и відкриваються саме там.
 
-1. Відкрити шаблон → зелена кнопка **Use this template** → **Create a new repository**.
-2. Owner — свій акаунт, назва — наприклад `cafe-kasa-team-1`, **Public** → **Create repository**. Репозиторій команди з'явиться з одним комітом: шаблон, тести, заглушки.
-3. **Settings → Collaborators → Add people** — додати всіх. Кожен має **прийняти запрошення** (лист на пошту або сповіщення на GitHub), інакше `git push` поверне `Permission denied`.
-4. *(Необов'язково, але корисно)* **Settings → Branches → Add rule** для `main`: «Require a pull request before merging». Тоді випадковий `git push` у `main` просто не пройде.
-5. Розподілити задачі й рецензентів. Простий спосіб — по колу: автор задачі N переглядає PR задачі N+1, автор задачі 6 — задачі 1.
+1. Викладач додає учасників команди: **Settings → Collaborators → Add people**.
+2. Кожен **приймає запрошення** (лист на пошту або сповіщення на GitHub), інакше `git push` поверне `Permission denied`.
+3. Команда розподіляє задачі й рецензентів. Простий спосіб — по колу: автор задачі N переглядає PR задачі N+1, автор задачі 6 — задачі 1.
+4. У `main` **напряму нічого не пушимо**: кожна зміна потрапляє туди лише через PR.
 
 > Пригадай: [урок 16, розділ 1 «Ірина створює репозиторій» і розділ 9 «Тепер — командою на GitHub»](https://github.com/NikoriakViktor/PY-Course-Victor-Nikoriak-11-11-2026/blob/main/module_1/lessons/lesson_16_git_github_system/note_lesson_16_git_github_system_student.ipynb).
 
@@ -355,8 +354,8 @@ flowchart TD
 **Навіщо гілка:** `main` — це версія, яка завжди має бути робочою. Поки ти пишеш і помиляєшся, ти робиш це у своїй гілці: інші цього не бачать і не страждають. Гілка — лише вказівник на коміт, файли не копіюються.
 
 ```bash
-git clone https://github.com/ЛІДЕР/cafe-kasa-team-1.git      # один раз
-cd cafe-kasa-team-1
+git clone https://github.com/NikoriakViktor/PY-Course-Victor-Nikoriak-11-11-2026.git   # один раз; якщо вже клонував — git switch main і git pull
+cd PY-Course-Victor-Nikoriak-11-11-2026/module_1/lessons/lesson_16_git_github_system/team_project
 python check.py                  # таблиця: усе ⏳ — це нормально, ще ніхто нічого не зробив
 git switch -c task-3-loading     # своя гілка: task-НОМЕР-файл
 ```
@@ -386,7 +385,7 @@ git push -u origin task-3-loading
 
 1. Після `git push` GitHub покаже кнопку **Compare & pull request**. Base — `main`, compare — твоя гілка. У назві — номер задачі, в описі — що зроблено і що `python check.py N` проходить. Покроково — [у книзі: Pull Request](https://nikoriakviktor.github.io/PY-Course-Victor-Nikoriak-11-11-2026/00_getting_started/github/pull_request/).
 2. Рецензент перевіряє за чеклистом:
-   - [ ] у вкладці **Files changed** рівно два файли: свій `.py` і `TEAM.md`;
+   - [ ] у вкладці **Files changed** рівно два файли, обидва в `team_project/`: свій `.py` і `TEAM.md`;
    - [ ] у `TEAM.md` додано один рядок у кінець, решта не змінена;
    - [ ] тести проходять у нього локально:
      ```bash

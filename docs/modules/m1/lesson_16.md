@@ -536,15 +536,15 @@ git merge --no-ff task-4-stats
 
 Команда з 4–6 людей. У маленькій команді хтось бере дві задачі.
 
-1. **Лідер** відкриває шаблон [NikoriakViktor/cafe-kasa-template](https://github.com/NikoriakViktor/cafe-kasa-template) → **Use this template** → **Create a new repository** → назва, наприклад `cafe-kasa-team-1`, **Public**. Репозиторій команди з'являється з першим комітом: шаблон, тести, заглушки. Копіювати файли вручну не треба. Дорожня карта команди, як запускати перевірки і розбір кожної задачі — у `TEAM.md` репозиторію.
-2. Лідер додає команду: **Settings → Collaborators → Add people** ([документація GitHub](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/repository-access-and-collaboration/inviting-collaborators-to-a-personal-repository)). Кожен приймає запрошення й клонує репозиторій.
+1. Команда працює **прямо в репозиторії курсу** [NikoriakViktor/PY-Course-Victor-Nikoriak-11-11-2026](https://github.com/NikoriakViktor/PY-Course-Victor-Nikoriak-11-11-2026), у теці `module_1/lessons/lesson_16_git_github_system/team_project/`: там уже є шаблон, тести й заглушки. Окремий репозиторій створювати не треба. Дорожня карта команди, як запускати перевірки і розбір кожної задачі — у [`TEAM.md`](https://github.com/NikoriakViktor/PY-Course-Victor-Nikoriak-11-11-2026/blob/main/module_1/lessons/lesson_16_git_github_system/team_project/TEAM.md).
+2. Викладач додає учасників: **Settings → Collaborators → Add people** ([документація GitHub](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/repository-access-and-collaboration/inviting-collaborators-to-a-personal-repository)). Кожен приймає запрошення, клонує репозиторій курсу (або робить `git pull`) і переходить у `module_1/lessons/lesson_16_git_github_system/team_project/`.
 3. Команда розподіляє задачі 1–6. Кожен:
     - `git switch main` і `git pull`, потім `git switch -c task-N-назва`;
     - читає контракт у докстрінгах свого файлу, пише код;
     - `python check.py N` — поки всі тести не `OK`;
     - дописує свій рядок у `TEAM.md`;
     - `git add` лише свої файли, `git commit` з добрим повідомленням, `git push -u origin task-N-назва`;
-    - відкриває PR у `main` свого командного репозиторію.
+    - відкриває PR у `main` репозиторію курсу.
 4. Кожен PR переглядає інша людина: чи дотримано контракту, чи зрозумілий код, чи немає зайвих файлів. Merge — лише після схвалення.
 5. Конфлікт у `TEAM.md` розв'язує автор PR: `git merge main` у своїй гілці, чотири кроки, `git push`.
 6. **Готово**, коли в `main` після `git pull`:
@@ -555,7 +555,7 @@ git merge --no-ff task-4-stats
 
 — останній рядок `python check.py all`, а `python main.py kasa_2024_07.txt` друкує звіт, як на початку уроку.
 
-**Що надіслати викладачеві:** посилання на командний репозиторій. Там має бути видно шість PR, кожен від своєї людини, з рев'ю.
+**Що надіслати викладачеві:** посилання на свої PR у [репозиторії курсу](https://github.com/NikoriakViktor/PY-Course-Victor-Nikoriak-11-11-2026/pulls). Там має бути видно шість PR, кожен від своєї людини, з рев'ю.
 
 ### Знайди помилку
 
