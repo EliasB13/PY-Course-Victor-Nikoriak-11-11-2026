@@ -17,8 +17,8 @@ prices = {
 # prediction: all oranges cost 48, total should be 117
 total_value = 0
 
-for item, count in stock.items():
+for item, quantity in stock.items():
     price = prices.get(item, 0)
-    total_value += count * price
+    total_value += quantity * price
 
 print(total_value)
