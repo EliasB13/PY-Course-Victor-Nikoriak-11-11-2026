@@ -1,3 +1,5 @@
+# AI log: none
+
 def make_operation(operator, *operands):
     if len(operands) == 0:
         print('At least one operand is required')
